@@ -28,8 +28,7 @@
     },true);
     </script>
 
-    <!-- SQUARE favicon FILE = what Google Search shows. Upload favicon.png (192x192) next to index.html.
-         JS below auto-detects it; if missing, it crops your face for the browser tab only. -->
+    <!-- SQUARE favicon FILE for Google Search: upload favicon.png (192x192) next to index.html -->
     <link rel="icon" type="image/png" sizes="96x96" href="favicon.png" data-icon>
     <link rel="icon" type="image/png" sizes="192x192" href="favicon.png" data-icon>
     <link rel="shortcut icon" href="favicon.png" data-icon>
@@ -63,7 +62,6 @@
     </script>
 
     <style>
-        /* ============ GEOMETRIC TOKENS — strict 8px grid ============ */
         :root{
             --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:128px;
             --r-sm:8px; --r-md:16px; --r-lg:24px;
@@ -121,13 +119,12 @@
         h3{font-size:24px;line-height:1.3333}
         h4{font-size:18px;line-height:1.3333}
         p{color:var(--text-secondary);margin-bottom:var(--s2)}
-        section[id]{scroll-margin-top:var(--s7)}
+        section[id],div[id]{scroll-margin-top:var(--s7)}
         .container{width:100%;max-width:var(--container);margin:0 auto;padding:0 var(--gutter);position:relative;z-index:1}
         .section{padding:var(--s7) 0;content-visibility:auto;contain-intrinsic-size:auto 768px}
         .skip-link{position:fixed;top:-64px;left:16px;z-index:2000;background:var(--accent-btn);color:#fff;height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:var(--r-sm);font-weight:600;transition:top .3s var(--ease)}
         .skip-link:focus{top:16px}
 
-        /* ============ LOADING SCREEN ============ */
         html:not(.js) .preloader{display:none}
         .preloader{position:fixed;inset:0;z-index:3000;background:var(--bg-primary);display:flex;flex-direction:column;
             align-items:center;justify-content:center;gap:var(--s2);transition:opacity .6s var(--ease),visibility .6s}
@@ -166,7 +163,6 @@
         .js .reveal.in .section-divider{width:64px}
         .section-cta{margin-top:var(--s3);display:flex;justify-content:center;align-items:center;gap:var(--s2);flex-wrap:wrap}
 
-        /* ============ BUTTONS ============ */
         .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);
             height:var(--btn-h);padding:0 var(--s3);font-family:var(--font-heading);font-weight:600;font-size:16px;line-height:24px;
             border-radius:var(--r-sm);border:2px solid transparent;cursor:pointer;white-space:nowrap;
@@ -194,7 +190,6 @@
         .btn-whatsapp:hover{background:var(--wa-btn-hover);transform:translateY(-2px);box-shadow:0 8px 24px rgba(18,140,74,.28)}
         .btn-resume{box-shadow:0 4px 16px rgba(214,90,47,.3)}
 
-        /* ============ CARDS ============ */
         .card{position:relative;overflow:hidden;background:var(--card-surface);border:1px solid var(--border-color);
             border-radius:var(--r-md);padding:var(--s3);
             transition:transform var(--t-base),box-shadow var(--t-base),border-color var(--t-fast),background-color .45s ease}
@@ -210,7 +205,6 @@
         [data-theme="dark"] .badge-concept,[data-theme="dark"] .badge-hub{color:#D6A86A}
         [data-theme="dark"] .badge-academic{color:#8FB8AC}
 
-        /* ============ NAVBAR ============ */
         .navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;background:var(--nav-bg);
             -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
             border-bottom:1px solid transparent;transition:border-color .3s ease,box-shadow .3s ease,background-color .45s ease}
@@ -236,25 +230,27 @@
         .menu-open .mobile-menu-toggle span:nth-child(2){opacity:0}
         .menu-open .mobile-menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
-        /* ============ QUOTE BAND ============ */
-        .quote-band{padding:var(--s8) 0 var(--s2)}
-        .quote-card{position:relative;max-width:800px;margin:0 auto;text-align:center;
+        /* ===== HADITH BAND — 40 quotes, 4s rotation ===== */
+        .quote-band{padding:var(--s8) 0 var(--s3)}
+        .quote-card{position:relative;max-width:880px;margin:0 auto;text-align:center;
             background:var(--card-surface);border:1px solid var(--border-color);border-radius:var(--r-lg);
-            padding:var(--s4);box-shadow:var(--shadow-1);
+            padding:var(--s4) var(--s4) var(--s5);box-shadow:var(--shadow-1);
             transition:transform var(--t-base),box-shadow var(--t-base),background-color .45s ease}
         .quote-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-2)}
         .quote-card::before{content:'\201C';position:absolute;top:-8px;left:24px;font-family:var(--font-serif);
             font-size:80px;line-height:1;color:var(--accent-champagne);opacity:.28;pointer-events:none}
-        .quote-lang{display:inline-flex;gap:4px;background:var(--bg-secondary);border:1px solid var(--border-color);
-            border-radius:999px;padding:4px;margin-bottom:var(--s3)}
+        .quote-top{display:flex;align-items:center;justify-content:center;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s3)}
+        .quote-lang{display:inline-flex;gap:4px;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:999px;padding:4px}
         .quote-lang button{border:none;background:transparent;color:var(--text-secondary);cursor:pointer;height:40px;
             font-family:var(--font-heading);font-weight:600;font-size:14px;padding:0 var(--s2);border-radius:999px;
             display:inline-flex;align-items:center;transition:background-color var(--t-fast),color var(--t-fast),box-shadow var(--t-fast)}
         .quote-lang button[data-lang="ur"]{font-family:var(--font-ur);font-size:14px;line-height:1.6}
         .quote-lang button[data-lang="ar"]{font-family:var(--font-ar);font-size:16px}
         .quote-lang button.active{background:var(--accent-btn);color:#fff;box-shadow:0 4px 8px rgba(214,90,47,.3)}
+        .quote-count{font-family:var(--font-heading);font-size:12px;line-height:16px;font-weight:600;letter-spacing:.14em;
+            color:var(--text-secondary);font-variant-numeric:tabular-nums}
         .quote-text{font-family:var(--font-serif);font-style:italic;font-size:24px;line-height:1.5;
-            color:var(--text-primary);margin:0 auto var(--s2);max-width:672px;min-height:112px;
+            color:var(--text-primary);margin:0 auto var(--s2);max-width:720px;min-height:112px;
             display:flex;align-items:center;justify-content:center}
         .quote-text[dir="rtl"]{font-style:normal}
         .quote-text.lang-ar{font-family:var(--font-ar);font-size:28px;line-height:1.75}
@@ -270,25 +266,31 @@
             transition:color var(--t-fast),border-color var(--t-fast),transform var(--t-base)}
         .quote-next:hover{color:var(--accent-ink);border-color:var(--accent-btn);transform:translateX(4px)}
         .quote-next svg{width:16px;height:16px}
+        .quote-timer{position:absolute;left:var(--s4);right:var(--s4);bottom:var(--s2);height:2px;border-radius:2px;background:var(--border-color);overflow:hidden}
+        .quote-timer span{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);
+            background:linear-gradient(90deg,var(--accent-primary),var(--accent-champagne));animation:qtimer 4s linear infinite}
+        .quote-card:hover .quote-timer span,.quote-card:focus-within .quote-timer span{animation-play-state:paused}
+        @keyframes qtimer{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
-        /* ============ HERO ============ */
+        /* ===== HERO: About left / Photo right ===== */
         .hero{position:relative;overflow:hidden;display:flex;align-items:center;padding:var(--s5) 0 var(--s6);
             background:linear-gradient(135deg,var(--bg-primary) 0%,var(--bg-secondary) 100%)}
         .hero::before,.hero::after{content:'';position:absolute;border-radius:50%;pointer-events:none;z-index:0}
         .hero::before{width:576px;height:576px;top:-144px;right:-96px;background:radial-gradient(circle,rgba(227,107,63,.11),transparent 70%);animation:drift 18s ease-in-out infinite alternate}
         .hero::after{width:480px;height:480px;bottom:-160px;left:-120px;background:radial-gradient(circle,rgba(85,124,113,.12),transparent 70%);animation:drift 24s ease-in-out -9s infinite alternate-reverse}
         @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-48px,32px,0)}}
-        .hero-container{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s3);align-items:center}
+        .hero-container{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s5);align-items:center}
         .hero-content{grid-column:span 7}
         .hero-image{grid-column:span 5;display:flex;justify-content:center}
-        .hero-badge{display:inline-flex;align-items:center;height:32px;padding:0 var(--s2);
-            background:rgba(85,124,113,.1);color:var(--accent-secondary);border-radius:999px;font-size:13px;font-weight:600;
-            margin-bottom:var(--s3);border:1px solid rgba(85,124,113,.22);letter-spacing:.08em;text-transform:uppercase}
-        [data-theme="dark"] .hero-badge{color:#8FB8AC}
+        .hero-eyebrow{display:inline-flex;align-items:center;height:32px;padding:0 var(--s2);
+            background:rgba(85,124,113,.1);color:var(--accent-secondary);border-radius:999px;font-size:12px;font-weight:600;
+            margin-bottom:var(--s2);border:1px solid rgba(85,124,113,.22);letter-spacing:.16em;text-transform:uppercase}
+        [data-theme="dark"] .hero-eyebrow{color:#8FB8AC}
         .hero-title{margin-bottom:var(--s1);background:linear-gradient(120deg,var(--text-primary) 30%,var(--text-secondary) 100%);
             -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
         .hero-subtitle{font-family:var(--font-heading);font-size:20px;line-height:32px;color:var(--accent-ink);font-weight:500;margin-bottom:var(--s3)}
-        .hero-description{font-size:18px;line-height:1.55;max-width:544px;margin-bottom:var(--s4)}
+        .hero-about{font-size:18px;line-height:1.65;max-width:560px;margin-bottom:var(--s2);color:var(--text-primary)}
+        .hero-approach{font-family:var(--font-serif);font-style:italic;font-size:16px;line-height:1.6;max-width:560px;margin-bottom:var(--s4)}
         .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin-bottom:var(--s3)}
         .hero-trust{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);font-size:14px;line-height:24px;color:var(--text-secondary)}
         .hero-trust li{position:relative;padding-left:24px}
@@ -305,9 +307,6 @@
         .banner-frame{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border-color);box-shadow:var(--shadow-2)}
         .banner-frame img{width:100%;display:block;object-fit:cover;aspect-ratio:1600/640;transition:transform 1s var(--ease)}
         .banner-frame:hover img{transform:scale(1.015)}
-
-        .about-intro{font-size:20px;line-height:1.6;max-width:800px;margin:0 auto var(--s3);text-align:center;color:var(--text-primary)}
-        .about-approach{max-width:768px;margin:0 auto;text-align:center;font-family:var(--font-serif);font-style:italic;font-size:18px;line-height:1.6;color:var(--text-secondary)}
 
         .capabilities-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-bottom:var(--s5)}
         .cap-card h3{color:var(--accent-ink);font-size:18px;line-height:24px;margin-bottom:var(--s1);display:flex;align-items:center;gap:var(--s1)}
@@ -354,7 +353,6 @@
         .project-card.hide{display:none}
         .project-card.pop{animation:fadeUp .45s var(--ease)}
         .project-card.concept{opacity:.85;border-style:dashed}
-        /* Hub = full-width banner, then a perfect 3x3 grid of projects */
         .project-card.hub{grid-column:1/-1;text-align:center;align-items:center;
             border-color:var(--accent-champagne);background:linear-gradient(160deg,var(--card-surface) 60%,rgba(214,168,106,.08))}
         .project-card.hub .project-header{justify-content:center}
@@ -396,7 +394,6 @@
         .source-category a{color:var(--text-secondary);font-size:15px;line-height:24px;display:inline-block;transition:color var(--t-fast),translate var(--t-base)}
         .source-category a:hover{color:var(--accent-ink);translate:4px 0}
 
-        /* ============ MODALS ============ */
         .modal{position:fixed;inset:0;z-index:1300;display:flex;align-items:center;justify-content:center;padding:var(--s3);
             visibility:hidden;opacity:0;transition:opacity .35s var(--ease),visibility .35s}
         .modal.open{visibility:visible;opacity:1}
@@ -462,7 +459,6 @@
             transition:opacity .3s var(--ease),translate .3s var(--ease);box-shadow:var(--shadow-2);max-width:92vw;text-align:center}
         .toast.show{opacity:1;translate:-50% 0}
 
-        /* ============ FLOATING BAR ============ */
         .floating-bar{position:fixed;right:var(--s3);top:50%;translate:0 -50%;z-index:950;display:flex;flex-direction:column;align-items:flex-end;gap:var(--s2)}
         .fab-group{display:flex;flex-direction:column;align-items:flex-end;gap:var(--s1);transition:translate .5s var(--ease),opacity .35s ease}
         .fab-label{display:inline-flex;align-items:center;height:24px;padding:0 var(--s1);font-family:var(--font-heading);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
@@ -500,11 +496,10 @@
         .to-top svg{width:16px;height:16px;transition:translate var(--t-base)}
         .to-top:hover svg{translate:0 -4px}
 
-        /* ============ RESPONSIVE ============ */
         @media (max-width:968px){
             .hero-container{grid-template-columns:1fr;text-align:center;gap:var(--s5)}
             .hero-content,.hero-image{grid-column:auto}
-            .hero-description,.hero-actions,.hero-trust{margin-left:auto;margin-right:auto;justify-content:center}
+            .hero-about,.hero-approach,.hero-actions,.hero-trust{margin-left:auto;margin-right:auto;justify-content:center}
             .image-wrapper{max-width:320px;margin:0 auto}
             .capabilities-grid,.experience-grid,.wisdom-grid,.sources-grid,.projects-grid{grid-template-columns:repeat(2,1fr)}
             .tech-grid{grid-template-columns:repeat(2,1fr)}
@@ -531,7 +526,7 @@
         @media (max-width:640px){
             .section{padding:var(--s6) 0}
             .quote-band{padding-top:112px}
-            .quote-card{padding:var(--s3)}
+            .quote-card{padding:var(--s3) var(--s3) var(--s5)}
             .quote-text{font-size:20px;min-height:128px}
             .quote-text.lang-ar{font-size:24px}
             .quote-text.lang-ur{font-size:16px}
@@ -554,7 +549,7 @@
             .js .reveal{opacity:1}
             .js .section-divider{width:64px}
             .fab-btn{opacity:1}
-            .hero::before,.hero::after,.profile-photo{animation:none}
+            .hero::before,.hero::after,.profile-photo,.quote-timer span{animation:none}
         }
     </style>
 </head>
@@ -647,14 +642,17 @@
     </aside>
 
     <main id="main">
-        <!-- TRILINGUAL HADITH QUOTE BAND -->
+        <!-- ===== 40 HADITH — auto-change every 4 seconds ===== -->
         <section class="quote-band" aria-label="Words of wisdom">
             <div class="container">
-                <div class="quote-card reveal in">
-                    <div class="quote-lang" role="group" aria-label="Quote language">
-                        <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
-                        <button type="button" data-lang="ur" aria-pressed="false">اردو</button>
-                        <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+                <div class="quote-card reveal in" id="quote-card">
+                    <div class="quote-top">
+                        <div class="quote-lang" role="group" aria-label="Quote language">
+                            <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
+                            <button type="button" data-lang="ur" aria-pressed="false">اردو</button>
+                            <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+                        </div>
+                        <span class="quote-count" id="quote-count">01 / 40</span>
                     </div>
                     <blockquote class="quote-text" id="quote-text" dir="ltr" lang="en">“Seeking knowledge is an obligation upon every Muslim.”</blockquote>
                     <div class="quote-src">
@@ -664,19 +662,21 @@
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                         </button>
                     </div>
+                    <div class="quote-timer" aria-hidden="true"><span id="quote-bar"></span></div>
                 </div>
             </div>
         </section>
 
-        <!-- HERO -->
+        <!-- ===== ABOUT ME (left) + PHOTO (right) ===== -->
         <section id="home" class="hero">
             <div class="container">
                 <div class="hero-container">
-                    <div class="hero-content reveal">
-                        <div class="hero-badge">AI · Web · Digital Innovation</div>
+                    <div class="hero-content reveal" id="about">
+                        <span class="hero-eyebrow">About Me</span>
                         <h1 class="hero-title">Asad Jevan</h1>
                         <p class="hero-subtitle">AI &amp; Computer Science Student · Developer · Founder, Romaannexus</p>
-                        <p class="hero-description">Bachelor's student in Artificial Intelligence &amp; Computer Science and founder of Romaannexus. I combine machine learning and Python with hands-on digital projects across websites, e-commerce, interactive experiences and media — backed by a deep understanding of computers, their specifications and the technology behind them.</p>
+                        <p class="hero-about">I am an Artificial Intelligence &amp; Computer Science student with a deep understanding of computers — their specifications, components and the technology behind them. My focus is AI, software and digital innovation, while also exploring broader questions about society, morality, philosophy, theology, religion, politics and human progress. As a debater and critical thinker, I enjoy researching complex topics, comparing different perspectives, and creating projects that combine technology, creativity and communication.</p>
+                        <p class="hero-approach">"Curious, research-oriented and hands-on: connecting technology, design, communication and practical execution to turn ideas into useful digital experiences."</p>
                         <div class="hero-actions">
                             <button type="button" class="btn btn-primary btn-resume" data-open-resume>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -708,22 +708,10 @@
             </div>
         </section>
 
-        <section id="about" class="section">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-eyebrow">01 — About</span>
-                    <h2>About Me</h2>
-                    <div class="section-divider"></div>
-                </div>
-                <p class="about-intro reveal">I am an Artificial Intelligence &amp; Computer Science student with a deep understanding of computers — their specifications, components and the technology behind them. My focus is AI, software and digital innovation, while also exploring broader questions about society, morality, philosophy, theology, religion, politics and human progress. As a debater and critical thinker, I enjoy researching complex topics, comparing different perspectives, and creating projects that combine technology, creativity and communication.</p>
-                <p class="about-approach reveal delay-1">"Curious, research-oriented and hands-on: connecting technology, design, communication and practical execution to turn ideas into useful digital experiences."</p>
-            </div>
-        </section>
-
         <section class="section" aria-label="Core capabilities and tools">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">02 — Capabilities</span>
+                    <span class="section-eyebrow">01 — Capabilities</span>
                     <h2>Core Capabilities &amp; Tools</h2>
                     <div class="section-divider"></div>
                 </div>
@@ -766,7 +754,7 @@
         <section id="experience" class="section">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">03 — Experience</span>
+                    <span class="section-eyebrow">02 — Experience</span>
                     <h2>Education &amp; Experience</h2>
                     <div class="section-divider"></div>
                 </div>
@@ -797,7 +785,7 @@
         <section id="wisdom" class="section wisdom">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">04 — Wisdom</span>
+                    <span class="section-eyebrow">03 — Wisdom</span>
                     <h2>Wisdom &amp; Reflections</h2>
                     <p class="section-subtitle">Words that inspire character, peace, understanding, and a balanced perspective on life, knowledge, and technology.</p>
                     <div class="section-divider"></div>
@@ -813,7 +801,7 @@
         <section id="projects" class="section">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">05 — Projects</span>
+                    <span class="section-eyebrow">04 — Projects</span>
                     <h2>Selected Projects</h2>
                     <div class="section-divider"></div>
                     <div class="section-cta">
@@ -899,7 +887,7 @@
         <section id="technology" class="section">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">06 — Exploration</span>
+                    <span class="section-eyebrow">05 — Exploration</span>
                     <h2>Technology &amp; Research Interests</h2>
                     <div class="section-divider"></div>
                 </div>
@@ -919,7 +907,7 @@
         <section id="services" class="section">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">07 — Services</span>
+                    <span class="section-eyebrow">06 — Services</span>
                     <h2>Services</h2>
                     <div class="section-divider"></div>
                 </div>
@@ -967,7 +955,7 @@
         <section class="section" aria-label="Daily tech sources">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">08 — Sources</span>
+                    <span class="section-eyebrow">07 — Sources</span>
                     <h2>Daily Tech Sources</h2>
                     <p class="section-subtitle">Sources I follow to stay informed about technology, scientific research, engineering, AI, and global developments.</p>
                     <div class="section-divider"></div>
@@ -1143,7 +1131,6 @@
         var reduced=matchMedia('(prefers-reduced-motion: reduce)');
         var canHover=matchMedia('(hover: hover) and (pointer: fine)');
 
-        /* PATH PROBE (used by favicon + resumes) */
         function probe(paths,done){
             if(!paths.length){done(null);return;}
             try{
@@ -1165,12 +1152,9 @@
         window.addEventListener('load',function(){ setTimeout(hidePre,Math.max(0,MIN-(performance.now()-t0))); });
         setTimeout(hidePre,MAX);
 
-        /* FAVICON: prefer the real SQUARE file (Google Search requirement).
-           Only if it's missing, crop the face for the browser tab. */
+        /* FAVICON: square file first (Google), face-crop fallback for tab */
         var heroImg=$('#hero-photo');
-        function setIcons(href,type){
-            $$('link[data-icon]').forEach(function(l){ if(type)l.type=type; l.href=href; });
-        }
+        function setIcons(href,type){ $$('link[data-icon]').forEach(function(l){ if(type)l.type=type; l.href=href; }); }
         function faceCropIcon(){
             try{
                 var w=heroImg.naturalWidth,h=heroImg.naturalHeight;
@@ -1181,35 +1165,68 @@
                 setIcons(c.toDataURL('image/png'),'image/png');
             }catch(e){ setIcons(heroImg.currentSrc||heroImg.src,'image/jpeg'); }
         }
-        function initFavicon(){
-            probe(['favicon.png','assets/images/favicon.png','favicon.ico','assets/images/favicon.ico'],function(p){
-                if(p){ setIcons(p, /\.ico$/i.test(p)?'image/x-icon':'image/png'); return; }
-                if(heroImg.complete&&heroImg.naturalWidth>0)faceCropIcon();
-                else heroImg.addEventListener('load',faceCropIcon);
-                try{console.info('Tip: upload a square favicon.png (192×192) next to index.html so Google Search shows your site icon.');}catch(e){}
-            });
-        }
-        initFavicon();
+        probe(['favicon.png','assets/images/favicon.png','favicon.ico','assets/images/favicon.ico'],function(p){
+            if(p){ setIcons(p, /\.ico$/i.test(p)?'image/x-icon':'image/png'); return; }
+            if(heroImg.complete&&heroImg.naturalWidth>0)faceCropIcon();
+            else heroImg.addEventListener('load',faceCropIcon);
+            try{console.info('Tip: upload a square favicon.png (192×192) next to index.html so Google Search shows your site icon.');}catch(e){}
+        });
 
-        /* TRILINGUAL QUOTES */
+        /* ===== 40 HADITH — knowledge · life · motivation · Last Day · dunya · pleasure · character ===== */
+        var SRC={en:'— Prophet Muhammad ﷺ',ur:'— نبی کریم ﷺ',ar:'— النبي محمد ﷺ'};
         var QUOTES=[
-            {en:{t:'“Seeking knowledge is an obligation upon every Muslim.”',s:'— Prophet Muhammad ﷺ',r:'Sunan Ibn Majah 224'},
-             ur:{t:'«علم کا حاصل کرنا ہر مسلمان پر فرض ہے۔»',s:'— نبی کریم ﷺ',r:'سنن ابن ماجہ 224'},
-             ar:{t:'«طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ»',s:'— النبي محمد ﷺ',r:'سنن ابن ماجه 224'}},
-            {en:{t:'“The strong person is not the one who can wrestle someone else down. The strong person is the one who can control himself when he is angry.”',s:'— Prophet Muhammad ﷺ',r:'Sahih al-Bukhari 6114'},
-             ur:{t:'«پہلوان وہ نہیں جو دوسرے کو پچھاڑ دے؛ بلکہ پہلوان وہ ہے جو غصے کے وقت اپنے آپ پر قابو رکھے۔»',s:'— نبی کریم ﷺ',r:'صحیح بخاری 6114'},
-             ar:{t:'«لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ»',s:'— النبي محمد ﷺ',r:'صحيح البخاري 6114'}},
-            {en:{t:'“Whoever believes in Allah and the Last Day, let him speak good or remain silent.”',s:'— Prophet Muhammad ﷺ',r:'Sahih al-Bukhari 6018 · Muslim 47'},
-             ur:{t:'«جو شخص اللہ اور آخرت کے دن پر ایمان رکھتا ہے، وہ اچھی بات کہے یا خاموش رہے۔»',s:'— نبی کریم ﷺ',r:'صحیح بخاری 6018 · مسلم 47'},
-             ar:{t:'«مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ»',s:'— النبي محمد ﷺ',r:'صحيح البخاري 6018 · مسلم 47'}}
+        {en:'“Seeking knowledge is an obligation upon every Muslim.”',ur:'«علم کا حاصل کرنا ہر مسلمان پر فرض ہے۔»',ar:'«طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ»',r:'Sunan Ibn Majah 224'},
+        {en:'“Actions are but by intentions, and every person shall have only that which he intended.”',ur:'«اعمال کا دارومدار نیتوں پر ہے، اور ہر شخص کو وہی ملے گا جس کی اس نے نیت کی۔»',ar:'«إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى»',r:'Sahih al-Bukhari 1'},
+        {en:'“None of you truly believes until he loves for his brother what he loves for himself.”',ur:'«تم میں سے کوئی اس وقت تک مومن نہیں ہو سکتا جب تک اپنے بھائی کے لیے وہی پسند نہ کرے جو اپنے لیے پسند کرتا ہے۔»',ar:'«لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ»',r:'Sahih al-Bukhari 13'},
+        {en:'“The Muslim is the one from whose tongue and hand the Muslims are safe.”',ur:'«مسلمان وہ ہے جس کی زبان اور ہاتھ سے دوسرے مسلمان محفوظ رہیں۔»',ar:'«الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ»',r:'Sahih al-Bukhari 10'},
+        {en:'“Whoever believes in Allah and the Last Day, let him speak good or remain silent.”',ur:'«جو اللہ اور آخرت کے دن پر ایمان رکھتا ہے، وہ اچھی بات کہے یا خاموش رہے۔»',ar:'«مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ»',r:'Sahih al-Bukhari 6018'},
+        {en:'“The best of you are those with the best character.”',ur:'«تم میں بہترین وہ ہیں جن کے اخلاق بہترین ہیں۔»',ar:'«خِيَارُكُمْ أَحَاسِنُكُمْ أَخْلَاقًا»',r:'Sahih al-Bukhari 3559'},
+        {en:'“Modesty is part of faith.”',ur:'«حیا ایمان کا حصہ ہے۔»',ar:'«الْحَيَاءُ مِنَ الْإِيمَانِ»',r:'Sahih al-Bukhari 9'},
+        {en:'“Allah does not look at your figures or your wealth, but He looks at your hearts and your deeds.”',ur:'«اللہ تمہاری صورتوں اور مالوں کو نہیں دیکھتا، بلکہ تمہارے دلوں اور اعمال کو دیکھتا ہے۔»',ar:'«إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ»',r:'Sahih Muslim 2564'},
+        {en:'“The strong believer is better and more beloved to Allah than the weak believer, while there is good in both.”',ur:'«طاقتور مومن اللہ کو کمزور مومن سے زیادہ محبوب اور بہتر ہے، اور ہر ایک میں بھلائی ہے۔»',ar:'«الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ، وَفِي كُلٍّ خَيْرٌ»',r:'Sahih Muslim 2664'},
+        {en:'“Strive for that which benefits you, seek the help of Allah, and do not feel helpless.”',ur:'«جو چیز تمہیں فائدہ دے اس کی کوشش کرو، اللہ سے مدد مانگو اور ہمت نہ ہارو۔»',ar:'«احْرِصْ عَلَى مَا يَنْفَعُكَ، وَاسْتَعِنْ بِاللَّهِ وَلَا تَعْجَزْ»',r:'Sahih Muslim 2664'},
+        {en:'“If the Hour comes and one of you has a sapling in his hand, let him plant it.”',ur:'«اگر قیامت قائم ہو جائے اور تم میں سے کسی کے ہاتھ میں پودا ہو تو وہ اسے لگا دے۔»',ar:'«إِنْ قَامَتِ السَّاعَةُ وَفِي يَدِ أَحَدِكُمْ فَسِيلَةٌ فَلْيَغْرِسْهَا»',r:'Musnad Ahmad 12902'},
+        {en:'“The most beloved deeds to Allah are those done regularly, even if they are small.”',ur:'«اللہ کو سب سے محبوب عمل وہ ہے جو ہمیشہ کیا جائے، خواہ تھوڑا ہو۔»',ar:'«أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ»',r:'Sahih al-Bukhari 6464'},
+        {en:'“Two blessings which many people lose: health and free time.”',ur:'«دو نعمتیں ہیں جن میں بہت سے لوگ نقصان میں ہیں: صحت اور فارغ وقت۔»',ar:'«نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ»',r:'Sahih al-Bukhari 6412'},
+        {en:'“Take advantage of five before five: youth before old age, health before sickness, wealth before poverty, free time before busyness, and life before death.”',ur:'«پانچ چیزوں کو پانچ سے پہلے غنیمت جانو: جوانی بڑھاپے سے پہلے، صحت بیماری سے پہلے، مالداری محتاجی سے پہلے، فراغت مصروفیت سے پہلے، اور زندگی موت سے پہلے۔»',ar:'«اغْتَنِمْ خَمْسًا قَبْلَ خَمْسٍ: شَبَابَكَ قَبْلَ هَرَمِكَ، وَصِحَّتَكَ قَبْلَ سَقَمِكَ، وَغِنَاكَ قَبْلَ فَقْرِكَ، وَفَرَاغَكَ قَبْلَ شُغْلِكَ، وَحَيَاتَكَ قَبْلَ مَوْتِكَ»',r:'Al-Hakim, Mustadrak 7846'},
+        {en:'“Make things easy and do not make them difficult; give glad tidings and do not repel.”',ur:'«آسانی کرو، تنگی نہ کرو؛ خوشخبری دو، نفرت نہ دلاؤ۔»',ar:'«يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا»',r:'Sahih al-Bukhari 69'},
+        {en:'“The believer is not stung from the same hole twice.”',ur:'«مومن ایک سوراخ سے دو بار نہیں ڈسا جاتا۔»',ar:'«لَا يُلْدَغُ الْمُؤْمِنُ مِنْ جُحْرٍ مَرَّتَيْنِ»',r:'Sahih al-Bukhari 6133'},
+        {en:'“Part of someone’s being a good Muslim is leaving alone that which does not concern him.”',ur:'«انسان کے اسلام کی خوبی ہے کہ وہ بے فائدہ چیزیں چھوڑ دے۔»',ar:'«مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ»',r:'Jami‘ at-Tirmidhi 2317'},
+        {en:'“Smiling at your brother is charity.”',ur:'«اپنے بھائی کے سامنے مسکرانا صدقہ ہے۔»',ar:'«تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ صَدَقَةٌ»',r:'Jami‘ at-Tirmidhi 1956'},
+        {en:'“A good word is charity.”',ur:'«اچھی بات صدقہ ہے۔»',ar:'«الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ»',r:'Sahih al-Bukhari 2989'},
+        {en:'“He who does not thank people has not thanked Allah.”',ur:'«جو لوگوں کا شکریہ ادا نہیں کرتا وہ اللہ کا شکر ادا نہیں کرتا۔»',ar:'«مَنْ لَا يَشْكُرُ النَّاسَ لَا يَشْكُرُ اللَّهَ»',r:'Sunan Abi Dawud 4811'},
+        {en:'“The upper hand is better than the lower hand.”',ur:'«اوپر والا ہاتھ نیچے والے ہاتھ سے بہتر ہے۔»',ar:'«الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى»',r:'Sahih al-Bukhari 1429'},
+        {en:'“Allah is gentle and loves gentleness in all matters.”',ur:'«اللہ نرمی والا ہے اور ہر معاملے میں نرمی کو پسند کرتا ہے۔»',ar:'«إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ فِي الْأَمْرِ كُلِّهِ»',r:'Sahih al-Bukhari 6927'},
+        {en:'“Do not become angry.”',ur:'«غصہ نہ کرو۔»',ar:'«لَا تَغْضَبْ»',r:'Sahih al-Bukhari 6116'},
+        {en:'“The strong person is not the one who can wrestle someone else down. The strong person is the one who can control himself when he is angry.”',ur:'«پہلوان وہ نہیں جو دوسرے کو پچھاڑ دے؛ پہلوان وہ ہے جو غصے کے وقت اپنے آپ پر قابو رکھے۔»',ar:'«لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ»',r:'Sahih al-Bukhari 6114'},
+        {en:'“The world is a prison for the believer and a paradise for the disbeliever.”',ur:'«دنیا مومن کے لیے قید خانہ اور کافر کے لیے جنت ہے۔»',ar:'«الدُّنْيَا سِجْنُ الْمُؤْمِنِ وَجَنَّةُ الْكَافِرِ»',r:'Sahih Muslim 2956'},
+        {en:'“Be in this world as though you were a stranger or a wayfarer.”',ur:'«دنیا میں ایسے رہو گویا تم مسافر یا راہ گزر ہو۔»',ar:'«كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ»',r:'Sahih al-Bukhari 6416'},
+        {en:'“Richness is not having many possessions; true richness is the contentment of the soul.”',ur:'«مال کی کثرت دولت نہیں؛ اصل دولت دل کی آسودگی ہے۔»',ar:'«لَيْسَ الْغِنَى عَنْ كَثْرَةِ الْعَرَضِ، وَلَكِنَّ الْغِنَى غِنَى النَّفْسِ»',r:'Sahih al-Bukhari 6446'},
+        {en:'“Look at those below you and do not look at those above you, for it is the best way not to belittle Allah’s blessings.”',ur:'«اپنے سے نیچے والوں کو دیکھو، اپنے سے اوپر والوں کو نہ دیکھو؛ یہ اللہ کی نعمتوں کو حقیر نہ جاننے کے لیے بہتر ہے۔»',ar:'«انْظُرُوا إِلَى مَنْ هُوَ أَسْفَلَ مِنْكُمْ، وَلَا تَنْظُرُوا إِلَى مَنْ هُوَ فَوْقَكُمْ، فَهُوَ أَجْدَرُ أَنْ لَا تَزْدَرُوا نِعْمَةَ اللَّهِ عَلَيْكُمْ»',r:'Sahih Muslim 2963'},
+        {en:'“The world is sweet and green.”',ur:'«دنیا میٹھی اور سرسبز ہے۔»',ar:'«الدُّنْيَا حُلْوَةٌ خَضِرَةٌ»',r:'Sahih Muslim 2742'},
+        {en:'“Remember often the destroyer of pleasures: death.”',ur:'«لذتوں کو توڑنے والی چیز یعنی موت کو کثرت سے یاد کرو۔»',ar:'«أَكْثِرُوا ذِكْرَ هَادِمِ اللَّذَّاتِ: الْمَوْتَ»',r:'Jami‘ at-Tirmidhi 2307'},
+        {en:'“Paradise is surrounded by hardships and the Fire is surrounded by desires.”',ur:'«جنت مشکلات سے گھری ہے اور جہنم خواہشوں سے۔»',ar:'«حُفَّتِ الْجَنَّةُ بِالْمَكَارِهِ، وَحُفَّتِ النَّارُ بِالشَّهَوَاتِ»',r:'Sahih al-Bukhari 6487'},
+        {en:'“The son of Adam says: ‘My wealth, my wealth.’ Yet your wealth is only what you ate and consumed, wore and wore out, or gave in charity and sent ahead.”',ur:'«ابن آدم کہتا ہے: میرا مال، میرا مال؛ حالانکہ تیرے مال میں سے تیرا حصہ صرف وہ ہے جو تو نے کھا کر ختم کیا، پہن کر پرانا کیا، یا صدقہ کر کے آگے بھیجا۔»',ar:'«يَقُولُ ابْنُ آدَمَ: مَالِي مَالِي، وَهَلْ لَكَ مِنْ مَالِكَ إِلَّا مَا أَكَلْتَ فَأَفْنَيْتَ، أَوْ لَبِسْتَ فَأَبْلَيْتَ، أَوْ تَصَدَّقْتَ فَأَمْضَيْتَ»',r:'Sahih Muslim 2958'},
+        {en:'“A servant may speak a word pleasing to Allah without thinking of it, and Allah raises him by it in degrees.”',ur:'«بندہ اللہ کی خوشنودی کی بات کہتا ہے اور اللہ اس کے درجات بلند فرما دیتا ہے۔»',ar:'«إِنَّ الْعَبْدَ لَيَتَكَلَّمُ بِالْكَلِمَةِ مِنْ رِضْوَانِ اللَّهِ مَا يُلْقِي لَهَا بَالًا يَرْفَعُهُ اللَّهُ بِهَا دَرَجَاتٍ»',r:'Sahih al-Bukhari 6478'},
+        {en:'“Whoever believes in Allah and the Last Day, let him not harm his neighbour.”',ur:'«جو اللہ اور آخرت کے دن پر ایمان رکھتا ہے وہ اپنے پڑوسی کو تکلیف نہ دے۔»',ar:'«مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلَا يُؤْذِ جَارَهُ»',r:'Sahih al-Bukhari 6018'},
+        {en:'“The truthful, trustworthy merchant will be with the prophets, the truthful and the martyrs.”',ur:'«سچا، امانت دار تاجر قیامت کے دن نبیوں، صدیقوں اور شہیدوں کے ساتھ ہوگا۔»',ar:'«التَّاجِرُ الصَّدُوقُ الْأَمِينُ مَعَ النَّبِيِّينَ وَالصِّدِّيقِينَ وَالشُّهَدَاءِ»',r:'Jami‘ at-Tirmidhi 1209'},
+        {en:'“The best of you are those who learn the Qur’an and teach it.”',ur:'«تم میں بہترین وہ ہے جو قرآن سیکھے اور سکھائے۔»',ar:'«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»',r:'Sahih al-Bukhari 5027'},
+        {en:'“Whoever travels a path in search of knowledge, Allah will make easy for him a path to Paradise.”',ur:'«جو علم کی تلاش میں راستہ چلتا ہے اللہ اس کے لیے جنت کا راستہ آسان کر دیتا ہے۔»',ar:'«مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ»',r:'Sahih Muslim 2699'},
+        {en:'“Whoever Allah intends good for, He gives him understanding of the religion.”',ur:'«اللہ جس کے ساتھ بھلائی چاہتا ہے اسے دین کی سمجھ عطا کرتا ہے۔»',ar:'«مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ»',r:'Sahih al-Bukhari 71'},
+        {en:'“The believer is a mirror for the believer.”',ur:'«مومن مومن کا آئینہ ہے۔»',ar:'«الْمُؤْمِنُ مِرْآةُ الْمُؤْمِنِ»',r:'Sunan Abi Dawud 4918'},
+        {en:'“Allah loves that when one of you does a job, he does it well.”',ur:'«اللہ پسند کرتا ہے کہ تم میں سے کوئی کام کرے تو اسے اچھی طرح کرے۔»',ar:'«إِنَّ اللَّهَ يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلًا أَنْ يُتْقِنَهُ»',r:'Al-Bayhaqi, Shu‘ab al-Iman 5312'}
         ];
-        var qIndex=0, qLang='en';
+        var qIndex=0, qLang='en', qHover=false;
         try{ qLang=localStorage.getItem('quoteLang')||'en'; }catch(e){}
-        var qText=$('#quote-text'), qSrc=$('#quote-source'), qRef=$('#quote-ref');
+        var qText=$('#quote-text'), qSrc=$('#quote-source'), qRef=$('#quote-ref'),
+            qCount=$('#quote-count'), qBar=$('#quote-bar'), qCard=$('#quote-card');
         var langBtns=$$('.quote-lang button');
+        function pad(n){return (n<10?'0':'')+n;}
+        function resetBar(){ if(!qBar)return; qBar.style.animation='none'; void qBar.offsetWidth; qBar.style.animation=''; }
         function renderQuote(animate){
-            var q=QUOTES[qIndex][qLang];
-            qText.textContent=q.t; qSrc.textContent=q.s; qRef.textContent=q.r;
+            var q=QUOTES[qIndex];
+            qText.textContent=q[qLang]; qSrc.textContent=SRC[qLang]; qRef.textContent=q.r;
+            qCount.textContent=pad(qIndex+1)+' / '+QUOTES.length;
             var rtl=(qLang!=='en');
             qText.setAttribute('dir',rtl?'rtl':'ltr');
             qText.setAttribute('lang',qLang);
@@ -1217,14 +1234,16 @@
             qText.classList.toggle('lang-ur',qLang==='ur');
             langBtns.forEach(function(b){var on=b.dataset.lang===qLang;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
             if(animate&&!reduced.matches){qText.classList.remove('swap');void qText.offsetWidth;qText.classList.add('swap');}
+            resetBar();
         }
+        function nextQuote(){ qIndex=(qIndex+1)%QUOTES.length; renderQuote(true); }
         langBtns.forEach(function(b){b.addEventListener('click',function(){qLang=b.dataset.lang;try{localStorage.setItem('quoteLang',qLang);}catch(e){}renderQuote(true);});});
-        $('#quote-next').addEventListener('click',function(){qIndex=(qIndex+1)%QUOTES.length;renderQuote(true);});
+        $('#quote-next').addEventListener('click',nextQuote);
+        qCard.addEventListener('pointerenter',function(){qHover=true;});
+        qCard.addEventListener('pointerleave',function(){qHover=false;});
         renderQuote(false);
-        var qHover=false, qBand=$('.quote-band');
-        qBand.addEventListener('pointerenter',function(){qHover=true;});
-        qBand.addEventListener('pointerleave',function(){qHover=false;});
-        if(!reduced.matches)setInterval(function(){ if(!qHover&&!d.hidden){qIndex=(qIndex+1)%QUOTES.length;renderQuote(true);} },9000);
+        /* changes every 4 seconds; pauses on hover / hidden tab / reduced motion */
+        if(!reduced.matches)setInterval(function(){ if(!qHover&&!d.hidden)nextQuote(); },4000);
 
         /* RESUME PATH RESOLVER */
         function resolveResumes(){
@@ -1302,7 +1321,7 @@
                 var l=linkMap[en.target.id]; if(l)l.classList.add('active');
             });
         },{rootMargin:'-40% 0px -55% 0px'});
-        ['home','about','experience','projects','services'].forEach(function(id){
+        ['about','experience','projects','services'].forEach(function(id){
             var s=d.getElementById(id); if(s)spy.observe(s);
         });
         var ro=new IntersectionObserver(function(entries){
@@ -1428,7 +1447,7 @@
             try{localStorage.setItem('fabHidden',collapsed);}catch(e){}
         });
 
-        /* LAZY THIRD-PARTY LOADER (GTM + GA4 + Clarity only — Crisp loads separately below) */
+        /* LAZY THIRD-PARTY (GTM + GA4 + Clarity — Crisp separate below) */
         var thirdLoaded=false;
         function loadThirdParty(){
             if(thirdLoaded)return; thirdLoaded=true;
@@ -1453,7 +1472,7 @@
     })();
     </script>
 
-    <!-- LIVE CHAT — Crisp: visitors talk to you here (bottom-right bubble) -->
+    <!-- LIVE CHAT — Crisp -->
     <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="e61ca510-dbcc-4990-861e-cd664b999d2c";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
 </body>
 </html>
