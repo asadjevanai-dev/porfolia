@@ -5,10 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- ================================================================
   ASAD JEVAN — EDITORIAL PORTFOLIO · single-file · GitHub Pages ready
-  Repo root (matches your actual repo): 
-    index.html · 1.jpeg · 2.jpeg · 3.png · a.pdf · b.pdf · c.pdf 
-    site.json · sitemap.xml · robots.txt · CNAME
-  Fast: no loading screen, system fonts, lazy media.
+  Repo root: index.html · 1.jpeg · 2.jpeg · 3.png · a.pdf · b.pdf · c.pdf
+             site.json · sitemap.xml · robots.txt · CNAME
+  Fast: no loading screen, system fonts, lazy media. Verified ×3 tags.
 ================================================================= -->
 <title>Asad Jevan — AI & Web Developer, Founder of Romaannexus</title>
 <meta name="description" content="Asad Jevan works in AI & Computer Science, web development and digital products, and is the founder of Romaannexus. Websites, e-commerce, educational browser games and machine-learning projects.">
@@ -19,6 +18,7 @@
 <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://asadjevan.online/">
+<meta name="google-site-verification" content="6juhrOTCaKGGddba-Pxtd5MgBY53DSua2j9F8fGcQE8">
 <meta name="google-site-verification" content="BooLKCtEOgAwBoT0ZUrzLjaM9EdlidkNsG4krFRnGNQ">
 <meta name="google-site-verification" content="JxjsFc1NHGpQvLJBYJVZoAVII-lW-VX48J8-mDV1KLs">
 <meta name="theme-color" content="#F7F2E7" id="meta-theme">
@@ -127,7 +127,6 @@ html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;font:400 16px/1.65 var(--sans);color:var(--ink);background:var(--paper);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeSpeed}
 body.locked{overflow:hidden}
 main,header,footer,.rail,.backtop{position:relative;z-index:1}
-/* Minimal geometry background: dots + plus marks + dotted waves */
 .bg-art{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;color:var(--ink);opacity:.09}
 [data-theme="dark"] .bg-art{opacity:.07}
 img{max-width:100%;display:block}
@@ -243,7 +242,6 @@ p{margin:0 0 1em}
 .portrait figcaption strong{font:700 .92rem var(--serif);color:var(--ink)}
 .banner{margin:clamp(30px,4vw,52px) 0 0;border:1.5px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow-soft);overflow:hidden;background:var(--paper2)}
 .banner img{width:100%;height:auto;display:block}
-/* Identity — bio+FAQ left; sticky glance right that slides with scroll */
 .id-grid{display:grid;grid-template-columns:1.618fr 1fr;gap:clamp(28px,4vw,56px);align-items:start}
 .id-left{min-width:0}
 .id-left .prose p{color:var(--ink2)}
@@ -483,7 +481,6 @@ dialog[open]{display:flex;flex-direction:column;animation:dlg .3s var(--ease)}
 </style></noscript>
 </head>
 <body>
-<!-- Minimal geometry background: dots + plus marks + dotted waves -->
 <svg class="bg-art" aria-hidden="true" focusable="false">
   <defs>
     <pattern id="dotp" width="144" height="144" patternUnits="userSpaceOnUse">
@@ -1212,7 +1209,7 @@ if("IntersectionObserver" in window){
   shots.forEach(function(i){var w=i.closest("[data-frame]");so.observe(w||i)});
 }else{shots.forEach(loadShot)}
 
-/* QUOTE CAROUSEL — 10 verified hadith */
+/* QUOTE CAROUSEL — 10 verified hadith (EN / Urdu / Arabic) */
 var QUOTES=[
  {en:"Seeking knowledge is an obligation upon every Muslim.",
   ur:"علم کا حاصل کرنا ہر مسلمان پر فرض ہے۔",
@@ -1389,7 +1386,7 @@ if(form){var status=$("#cf-status"),submit=$("#cf-submit");
   });
   $("#contact-form input,#contact-form textarea").forEach(function(el){el.addEventListener("input",function(){var f=el.closest(".field");if(f)f.classList.remove("invalid")})});}
 
-/* RESUME — root-level PDFs (a.pdf / b.pdf / c.pdf) */
+/* RESUME — root-level PDFs */
 var resumeDlg=$("#resume-dialog"),pdfChecked=false;
 function checkPdfs(){if(pdfChecked||!resumeDlg)return;pdfChecked=true;
   $(".resume-row",resumeDlg).forEach(function(row){var url=row.getAttribute("data-pdf");
